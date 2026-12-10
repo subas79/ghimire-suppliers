@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { HomePageClient } from "@/components/HomePageClient";
 import { siteConfig } from "@/config/site";
 
@@ -30,7 +30,9 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <HomePageClient />
+      <Suspense fallback={<div className="min-h-screen bg-[#F7F9FA]" />}>
+        <HomePageClient />
+      </Suspense>
     </>
   );
 }

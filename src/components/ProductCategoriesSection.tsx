@@ -1,10 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Check, MessageCircle, X } from "lucide-react";
-import { productCategories, type ProductCategory } from "@/data/catalog";
-import { buildWhatsAppUrl } from "@/config/site";
+import Link from "next/link";
+import { ArrowRight, Check, MessageCircle, Phone, X } from "lucide-react";
+import {
+  productCategories,
+  productDirectory,
+  type ProductCategory,
+} from "@/data/catalog";
+import {
+  buildPhoneUrl,
+  buildProductInquiryMessage,
+  buildWhatsAppUrl,
+} from "@/config/site";
 
 interface ProductCategoriesSectionProps {
   onSelectCategoryForQuote: (categoryTitle: string) => void;
@@ -16,6 +25,17 @@ export function ProductCategoriesSection({
   const [activeCategory, setActiveCategory] = useState<ProductCategory | null>(
     null
   );
+  const phoneHref = buildPhoneUrl();
+
+  const directoryItemsByCategory = useMemo(() => {
+    const grouped = new Map<string, string[]>();
+    for (const item of productDirectory) {
+      const list = grouped.get(item.categoryId) ?? [];
+      list.push(item.name);
+      grouped.set(item.categoryId, list);
+    }
+    return grouped;
+  }, []);
 
   useEffect(() => {
     if (!activeCategory) return;
@@ -45,26 +65,40 @@ export function ProductCategoriesSection({
     }
   };
 
+  const modalItems = activeCategory
+    ? directoryItemsByCategory.get(activeCategory.id) ?? activeCategory.items
+    : [];
+
   return (
     <section
       id="products"
       className="bg-white py-16 sm:py-20 lg:py-24 border-b border-[#E1E8EF]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#21865B]">
-            Product Categories
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#142B45] sm:text-3xl lg:text-4xl">
-            Complete Supply Solutions for Your Business
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#52606D] sm:text-lg">
-            From everyday essentials to specialized hospitality products, we help
-            simplify your purchasing process.
-          </p>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#21865B]">
+              Product Categories
+            </p>
+            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#142B45] sm:text-3xl lg:text-4xl">
+              Complete Supply Solutions for Your Business
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#52606D] sm:text-lg">
+              From everyday essentials to specialized hospitality products, we
+              help simplify your purchasing process.
+            </p>
+          </div>
+
+          <Link
+            href="/products"
+            className="inline-flex w-fit items-center gap-2 rounded-lg border border-[#142B45]/20 bg-[#F7F9FA] px-4 py-2.5 text-sm font-semibold text-[#142B45] transition-colors hover:border-[#21865B] hover:text-[#21865B]"
+          >
+            <span>Open Full Products Page</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {productCategories.map((category) => (
             <article
               key={category.id}
@@ -75,7 +109,7 @@ export function ProductCategoriesSection({
                   src={category.image}
                   alt={category.imageAlt}
                   fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
@@ -129,7 +163,7 @@ export function ProductCategoriesSection({
           onClick={() => setActiveCategory(null)}
         >
           <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#E1E8EF] bg-white shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E1E8EF] bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -142,42 +176,42 @@ export function ProductCategoriesSection({
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12">
-              <div className="relative h-56 md:h-auto md:min-h-[320px] md:col-span-5 bg-[#F7F9FA]">
+              <div className="relative h-56 md:h-auto md:min-h-[360px] md:col-span-5 bg-[#F7F9FA]">
                 <Image
                   src={activeCategory.image}
                   alt={activeCategory.imageAlt}
                   fill
-                  sizes="(min-width: 768px) 320px, 100vw"
+                  sizes="(min-width: 768px) 340px, 100vw"
                   className="object-cover"
                 />
               </div>
 
               <div className="p-6 sm:p-7 md:col-span-7">
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#21865B]">
-                  Wholesale Category
+                  Wholesale Category • Price on Inquiry
                 </p>
                 <h3
                   id="category-modal-title"
-                  className="mt-1.5 font-display text-xl font-bold text-[#142B45]"
+                  className="mt-1.5 pr-8 font-display text-xl font-bold text-[#142B45]"
                 >
                   {activeCategory.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#52606D]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#52606D]">
                   {activeCategory.overview}
                 </p>
 
                 <div className="mt-5">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#142B45]">
-                    Supplied Product Lines
+                    Supplied Products ({modalItems.length})
                   </p>
-                  <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {activeCategory.items.map((item) => (
+                  <ul className="mt-2.5 grid max-h-48 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+                    {modalItems.map((item) => (
                       <li
                         key={item}
-                        className="flex items-center gap-2 text-sm text-[#202B36]"
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#202B36]"
                       >
                         <Check
-                          className="h-4 w-4 shrink-0 text-[#21865B]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#21865B]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -202,30 +236,46 @@ export function ProductCategoriesSection({
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={() => handleRequestCategoryQuote(activeCategory)}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#21865B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#196B48] cursor-pointer"
-                  >
-                    <span>Request Quote for Category</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                   <a
                     href={buildWhatsAppUrl(
-                      `Hello Ghimire Suppliers, I would like a wholesale quote for ${activeCategory.title}.`
+                      buildProductInquiryMessage(activeCategory.title)
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E1E8EF] bg-white px-4 py-2.5 text-sm font-semibold text-[#142B45] transition-colors hover:bg-[#F7F9FA]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#21865B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#196B48]"
                   >
-                    <MessageCircle
-                      className="h-4 w-4 text-[#21865B]"
-                      aria-hidden="true"
-                    />
-                    <span>WhatsApp</span>
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>WhatsApp for Price</span>
                   </a>
+
+                  {phoneHref ? (
+                    <a
+                      href={phoneHref}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#142B45] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0E1F33]"
+                    >
+                      <Phone className="h-4 w-4 text-[#F29A38]" aria-hidden="true" />
+                      <span>Direct Call</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleRequestCategoryQuote(activeCategory)}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#142B45] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0E1F33] cursor-pointer"
+                    >
+                      <span>Request Quote</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
+
+                  <Link
+                    href={`/products?category=${activeCategory.id}`}
+                    onClick={() => setActiveCategory(null)}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E1E8EF] bg-white px-4 py-2.5 text-sm font-semibold text-[#142B45] transition-colors hover:bg-[#F7F9FA]"
+                  >
+                    <span>View {activeCategory.shortLabel} Products Page</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>

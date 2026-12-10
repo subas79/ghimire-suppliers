@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { navigationLinks } from "@/data/catalog";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -32,6 +35,8 @@ export function Navbar() {
     setMobileMenuOpen(false);
   };
 
+  const isProductsRoute = pathname?.startsWith("/products");
+
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-200 ${
@@ -41,37 +46,44 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#21865B]"
           aria-label="Ghimire Suppliers Home"
         >
           <BrandLogo variant="dark" />
-        </a>
+        </Link>
 
         <nav
           className="hidden lg:flex items-center gap-5 xl:gap-7"
           aria-label="Main navigation"
         >
-          {navigationLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap text-sm font-medium text-[#202B36] transition-colors hover:text-[#21865B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#21865B] rounded-sm"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigationLinks.map((item) => {
+            const active =
+              (item.href === "/products" && isProductsRoute) ||
+              (item.href === "/" && pathname === "/");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap text-sm font-medium transition-colors hover:text-[#21865B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#21865B] rounded-sm ${
+                  active ? "text-[#21865B] font-semibold" : "text-[#202B36]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:flex items-center shrink-0">
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#21865B] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#196B48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142B45]"
           >
             <span>Request a Wholesale Quote</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         <button
@@ -96,31 +108,37 @@ export function Navbar() {
           className="lg:hidden border-t border-[#E1E8EF] bg-white px-4 pb-6 pt-4 shadow-lg"
         >
           <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
-            {navigationLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={handleNavClick}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-[#202B36] transition-colors hover:bg-[#F7F9FA] hover:text-[#21865B]"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navigationLinks.map((item) => {
+              const active =
+                (item.href === "/products" && isProductsRoute) ||
+                (item.href === "/" && pathname === "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={handleNavClick}
+                  className={`rounded-lg px-3 py-2.5 text-base font-medium transition-colors hover:bg-[#F7F9FA] hover:text-[#21865B] ${
+                    active ? "bg-[#F7F9FA] text-[#21865B]" : "text-[#202B36]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="mt-4 border-t border-[#E1E8EF] pt-4">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={handleNavClick}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#21865B] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#196B48]"
             >
               <span>Request a Wholesale Quote</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
       )}
     </header>
   );
 }
-

@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { navigationLinks, productCategories } from "@/data/catalog";
@@ -10,9 +11,9 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <a href="#home" aria-label="Ghimire Suppliers Home">
+            <Link href="/" aria-label="Ghimire Suppliers Home">
               <BrandLogo variant="light" showDescriptor />
-            </a>
+            </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {siteConfig.company.shortDescription}
@@ -39,14 +40,22 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {navigationLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-slate-300 transition-colors hover:text-white"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/#product-list"
+                  className="text-slate-300 transition-colors hover:text-white"
+                >
+                  Product List
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -54,15 +63,15 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
               Product Categories
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2">
               {productCategories.map((category) => (
                 <li key={category.id}>
-                  <a
-                    href="#products"
+                  <Link
+                    href={`/products?category=${category.id}`}
                     className="text-slate-300 transition-colors hover:text-white"
                   >
-                    {category.title}
-                  </a>
+                    {category.shortLabel}
+                  </Link>
                 </li>
               ))}
             </ul>

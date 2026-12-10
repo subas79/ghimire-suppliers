@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { ProductCategoriesSection } from "@/components/ProductCategoriesSection";
+import { ProductDirectorySection } from "@/components/ProductDirectorySection";
 import { IndustriesSection } from "@/components/IndustriesSection";
 import { WhyChooseSection } from "@/components/WhyChooseSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
@@ -21,17 +23,21 @@ function mapIndustryToBusinessType(industryTitle: string): string {
 }
 
 export function HomePageClient() {
-  const [productsRequired, setProductsRequired] = useState("");
-  const [businessType, setBusinessType] = useState("");
+  const searchParams = useSearchParams();
+  const initialProduct = searchParams.get("product") ?? "";
 
-  const handleSelectCategoryForQuote = (categoryTitle: string) => {
+  const [productsRequired, setProductsRequired] = useState(initialProduct);
+  const [businessType, setBusinessType] = useState("");
+  const [directoryCategoryFilter, setDirectoryCategoryFilter] = useState("all");
+
+  const handleAddProductToQuote = (itemName: string) => {
     setProductsRequired((prev) => {
       const existing = prev.trim();
-      if (!existing) return categoryTitle;
-      if (existing.toLowerCase().includes(categoryTitle.toLowerCase())) {
+      if (!existing) return itemName;
+      if (existing.toLowerCase().includes(itemName.toLowerCase())) {
         return prev;
       }
-      return `${existing}, ${categoryTitle}`;
+      return `${existing}, ${itemName}`;
     });
   };
 
@@ -55,7 +61,13 @@ export function HomePageClient() {
         <HeroSection />
         <AboutSection />
         <ProductCategoriesSection
-          onSelectCategoryForQuote={handleSelectCategoryForQuote}
+          onSelectCategoryForQuote={handleAddProductToQuote}
+        />
+        <ProductDirectorySection
+          selectedCategoryFilter={directoryCategoryFilter}
+          onCategoryFilterChange={setDirectoryCategoryFilter}
+          onAddProductToQuote={handleAddProductToQuote}
+          selectedQuoteProducts={productsRequired}
         />
         <IndustriesSection
           onSelectIndustry={handleSelectIndustryForQuote}

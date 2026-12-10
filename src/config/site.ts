@@ -81,3 +81,30 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://api.whatsapp.com/send?text=${encodedMessage}`;
 }
 
+/**
+ * Returns a `tel:` link if a valid phone number has been configured in
+ * `phoneHref` or `phoneDisplay`, or `null` while placeholders are active.
+ */
+export function buildPhoneUrl(): string | null {
+  if (siteConfig.contact.phoneHref.trim()) {
+    return siteConfig.contact.phoneHref.trim();
+  }
+
+  const digitsOnly = siteConfig.contact.phoneDisplay.replace(/\D/g, "");
+  if (digitsOnly.length >= 7) {
+    return `tel:+${digitsOnly}`;
+  }
+
+  return null;
+}
+
+export function buildProductInquiryMessage(
+  productName: string,
+  categoryTitle?: string
+): string {
+  if (categoryTitle) {
+    return `Hello Ghimire Suppliers, I would like to inquire about the wholesale price for "${productName}" (${categoryTitle}).`;
+  }
+  return `Hello Ghimire Suppliers, I would like to inquire about the wholesale price for "${productName}".`;
+}
+

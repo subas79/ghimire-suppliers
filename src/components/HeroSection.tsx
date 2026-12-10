@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, BadgePercent, Layers, ShieldCheck } from "lucide-react";
 
 const trustHighlights = [
@@ -46,13 +47,13 @@ export function HeroSection() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <a
-                href="#products"
+              <Link
+                href="/products"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#142B45] px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#0E1F33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142B45]"
               >
                 <span>Explore Our Products</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
 
               <a
                 href="#contact"

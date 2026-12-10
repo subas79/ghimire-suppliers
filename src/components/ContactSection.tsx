@@ -12,7 +12,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import { buildPhoneUrl, buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { businessTypeOptions, productCategories } from "@/data/catalog";
 
 interface ContactSectionProps {
@@ -187,6 +187,7 @@ export function ContactSection({
   const directWhatsappHref = buildWhatsAppUrl(
     siteConfig.contact.defaultWhatsappMessage
   );
+  const directPhoneHref = buildPhoneUrl();
 
   const submittedWhatsappHref = submittedQuoteText
     ? buildWhatsAppUrl(submittedQuoteText)
@@ -223,9 +224,9 @@ export function ContactSection({
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#52606D]">
                     Phone
                   </p>
-                  {siteConfig.contact.phoneHref ? (
+                  {directPhoneHref ? (
                     <a
-                      href={siteConfig.contact.phoneHref}
+                      href={directPhoneHref}
                       className="mt-0.5 block text-sm font-semibold text-[#142B45] hover:text-[#21865B]"
                     >
                       {siteConfig.contact.phoneDisplay}
@@ -605,7 +606,7 @@ export function ContactSection({
                               : "border-[#E1E8EF] bg-white text-[#52606D] hover:border-[#142B45]/30 hover:text-[#142B45]"
                           }`}
                         >
-                          {cat.title}
+                          {cat.shortLabel}
                         </button>
                       );
                     })}
