@@ -27,7 +27,7 @@ export const siteConfig = {
       "Food packaging wholesale Nepal",
       "Restaurant wholesale supplier Nepal",
     ],
-    siteUrl: "https://ghimiresuppliers.com.np",
+    siteUrl: "https://ghimiresuppliers.com",
     locale: "en_NP",
   },
   contact: {
