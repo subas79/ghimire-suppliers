@@ -1,0 +1,986 @@
+[
+  {
+    "id": 3337,
+    "name": "Milk",
+    "category": "Dairy Items",
+    "rate": 96,
+    "image": "https://agrounicorn.com/wp-content/uploads/2026/12/Milk.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3303,
+    "name": "Frozen Peas / फ्रोजन केराउ",
+    "category": "Vegetables (Graded)",
+    "rate": 335,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/10/Sajivan-10.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3235,
+    "name": "Jumli Chino / Porsomillet / जुम्ली चिनो",
+    "category": "Organic & Specialty",
+    "rate": 160,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/128.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3233,
+    "name": "Jumli Buckwheat / Phaper / जुम्ली फापर",
+    "category": "Organic & Specialty",
+    "rate": 310,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/129.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3231,
+    "name": "Jumli Fingermillet / Kodo / जुम्ली कोदो",
+    "category": "Organic & Specialty",
+    "rate": 160,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/130.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3229,
+    "name": "Jumli Sisno / जुम्ली सिस्नोको धुलो",
+    "category": "Organic & Specialty",
+    "rate": 200,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/131.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3227,
+    "name": "Jumli Maize flour / जुम्ली मकैको पीठो",
+    "category": "Organic & Specialty",
+    "rate": 140,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/132.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3219,
+    "name": "Jumli Beans/ Simi/जुम्ली सिमी",
+    "category": "Organic & Specialty",
+    "rate": 350,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/133.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3209,
+    "name": "Green garlic leaf / हरियो लसुनको पात",
+    "category": "Vegetables (Graded)",
+    "rate": 220,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/Sajivan-4.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3190,
+    "name": "Orange (Indian) / भारतीय सुन्तला",
+    "category": "Fruits (Graded)",
+    "rate": 0,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/Sajivan-3.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3182,
+    "name": "Bean Sprouts / उम्रेको तुसा सिमी",
+    "category": "Vegetables (Graded)",
+    "rate": 90,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/Sajivan-2.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3177,
+    "name": "Chinese cabbage / चाइनिज बन्दा",
+    "category": "Vegetables (Graded)",
+    "rate": 400,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/Sajivan-1.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3047,
+    "name": "Cauliflower (Leafless)/काउली (पात नभएको)",
+    "category": "Vegetables (Graded)",
+    "rate": 120,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/Sajivan.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3044,
+    "name": "Red Grapes / रातो अंगुर",
+    "category": "Fruits (Graded)",
+    "rate": 400,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/108.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3042,
+    "name": "Pear / नासपाती",
+    "category": "Fruits (Graded)",
+    "rate": 320,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/109.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3040,
+    "name": "Guava / अम्बा",
+    "category": "Fruits (Graded)",
+    "rate": 320,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/110.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3038,
+    "name": "Turnip / सलगम",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/111.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3036,
+    "name": "Gundruk / गुन्द्रुक",
+    "category": "Vegetables (Graded)",
+    "rate": 370,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/112.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3034,
+    "name": "Beet root / रातो चुकुन्दर",
+    "category": "Vegetables (Graded)",
+    "rate": 150,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/113.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3032,
+    "name": "Sugarbeet / सेतो चुकुन्दर",
+    "category": "Fruits (Graded)",
+    "rate": 100,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/114.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3030,
+    "name": "Red Cabbage / रातो बन्दा",
+    "category": "Vegetables (Graded)",
+    "rate": 220,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/116.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3028,
+    "name": "Bamboo shoot (Tama) / तामा",
+    "category": "Vegetables (Graded)",
+    "rate": 220,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/117.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3026,
+    "name": "Mombin/Lapsi (लप्सी)",
+    "category": "Fruits (Graded)",
+    "rate": 260,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/118.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3023,
+    "name": "Lentinula Edodes / Shiitake Mushroom (शिटाके च्याउ )",
+    "category": "Mushrooms (Graded)",
+    "rate": 1100,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/119.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3009,
+    "name": "Drumstick / Sajivan (सजिवन)",
+    "category": "Vegetables (Graded)",
+    "rate": 315,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/115.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3005,
+    "name": "Asparagus / Kurilo / कुरीलो",
+    "category": "Vegetables (Graded)",
+    "rate": 2620,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/107.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3001,
+    "name": "Coconut / नरिवल",
+    "category": "Fruits (Graded)",
+    "rate": 180,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/106.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2996,
+    "name": "Dragon fruit / ड्रागन फल",
+    "category": "Fruits (Graded)",
+    "rate": 350,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/104.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2994,
+    "name": "Avocado / एभोकाडो",
+    "category": "Fruits (Graded)",
+    "rate": 370,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/103.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2988,
+    "name": "Kiwi / किवी",
+    "category": "Fruits (Graded)",
+    "rate": 370,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/105.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2920,
+    "name": "Cucumber / काँक्रो",
+    "category": "Vegetables (Graded)",
+    "rate": 135,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/Untitled-design-14.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2917,
+    "name": "Lapsi Mada/ (लप्सीको माड/ लेदो)",
+    "category": "Vegetables (Graded)",
+    "rate": 200,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/Untitled-design-13.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2914,
+    "name": "King Oyster Mushroom / किंग ओइस्टर च्याउ",
+    "category": "Mushrooms (Graded)",
+    "rate": 365,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/Untitled-design-12.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2903,
+    "name": "Tofu / टोफु",
+    "category": "Vegetables (Graded)",
+    "rate": 50,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/Untitled-design-11.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2901,
+    "name": "Cherry Tomato / चेरी टमाटर",
+    "category": "Vegetables (Graded)",
+    "rate": 275,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/98.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2899,
+    "name": "Strawberry / स्ट्रबेरी",
+    "category": "Fruits (Graded)",
+    "rate": 375,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/97.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2897,
+    "name": "Bell Pepper (Yellow) / पहेँलो बेल पेपर",
+    "category": "Vegetables (Graded)",
+    "rate": 375,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/96.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2895,
+    "name": "Bell Pepper (Red) / रातो बेल पेपर",
+    "category": "Vegetables (Graded)",
+    "rate": 375,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/95.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2893,
+    "name": "Curry Leaf / करी पात",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 250,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/94.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2891,
+    "name": "Rosemary / रोसमेरी",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 250,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/93.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2889,
+    "name": "Kale fresh / ताजा काले पात",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 275,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/92.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2887,
+    "name": "Rocket leaf (Rukola) / रुकुला",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 275,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/91.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2885,
+    "name": "Lemon grass / लेमन ग्रास",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 250,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/90.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2883,
+    "name": "Celery / सेलेरी",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 250,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/89.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2881,
+    "name": "Parsley / अजवाइनको पात",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 300,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/88.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2879,
+    "name": "Basil / तुलसी (Tulsi)",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 400,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/86.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2877,
+    "name": "Bokchoi / बोक्चोई-चाइनिज साग",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 200,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/85.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2874,
+    "name": "Iceberg Lettuce / आइसबर्ग लेटस",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 350,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/83.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2871,
+    "name": "Romaine Lettuce / रोमेन लेटस",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 350,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/84.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2867,
+    "name": "Lettuce / लेटस",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 300,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/82.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2486,
+    "name": "Jackfruit Ripe / पाकेको कटहर",
+    "category": "Fruits (Graded)",
+    "rate": 65,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/66.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2485,
+    "name": "Garlic Dry Nepali / नेपाली लसुन",
+    "category": "Vegetables (Graded)",
+    "rate": 300,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/81.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2484,
+    "name": "Garlic Dry Chinese / चिनियाँ लसुन",
+    "category": "Vegetables (Graded)",
+    "rate": 300,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/71.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2483,
+    "name": "Capsicum / क्याप्सिकम",
+    "category": "Vegetables (Graded)",
+    "rate": 110,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/72.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2482,
+    "name": "Chilli Green (Akbare) /अकबरे खुर्सानी",
+    "category": "Vegetables (Graded)",
+    "rate": 515,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/73.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2481,
+    "name": "Chilli Green (Machhe) / हरियो खुर्सानी (माछे)",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/74.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2480,
+    "name": "Chilli Green (Bullet) /  हरियो खुर्सानी (बुलेट)",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/75.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2479,
+    "name": "Chilli Green / हरियो खुर्सानी",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/77.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2478,
+    "name": "Chilli Dry /  सुक्खा खुर्सानी",
+    "category": "Vegetables (Graded)",
+    "rate": 570,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/76.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2477,
+    "name": "Ginger / अदुवा",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/78.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2476,
+    "name": "Tamarind / इमली",
+    "category": "Fruits (Graded)",
+    "rate": 240,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/79.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2475,
+    "name": "Litchi (Local) / लिच्चि",
+    "category": "Fruits (Graded)",
+    "rate": 260,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/80.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2474,
+    "name": "Papaya / मेवा",
+    "category": "Fruits (Graded)",
+    "rate": 125,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/65.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2473,
+    "name": "Jack Fruit (Green) /  हरियो रुख कटहर",
+    "category": "Vegetables (Graded)",
+    "rate": 0,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/67.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2472,
+    "name": "Pineapple / भुईकटहर",
+    "category": "Fruits (Graded)",
+    "rate": 215,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/68.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2471,
+    "name": "Mandarin / Suntala / सुन्तला",
+    "category": "Fruits (Graded)",
+    "rate": 215,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/69.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2470,
+    "name": "Sweet Orange / Junar / जुनार",
+    "category": "Fruits (Graded)",
+    "rate": 220,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/70.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2409,
+    "name": "Watermelon / तरबुजा",
+    "category": "Fruits (Graded)",
+    "rate": 80,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/53.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2408,
+    "name": "Grapes (Black) / कालो अंगुर",
+    "category": "Fruits (Graded)",
+    "rate": 350,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/60.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2407,
+    "name": "Grapes (Green) / हरियो अंगुर",
+    "category": "Fruits (Graded)",
+    "rate": 298,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/54.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2406,
+    "name": "Mango (Dushari) / दशहरी आँप",
+    "category": "Fruits (Graded)",
+    "rate": 215,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/55.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2405,
+    "name": "Mango (Maldah) / माल्दह आँप",
+    "category": "Fruits (Graded)",
+    "rate": 200,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/56.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2404,
+    "name": "Pomegranate / अनार",
+    "category": "Fruits (Graded)",
+    "rate": 415,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/57.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2403,
+    "name": "Lime / Lemon / कागती",
+    "category": "Fruits (Graded)",
+    "rate": 220,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/58.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2402,
+    "name": "Banana / केरा",
+    "category": "Fruits (Graded)",
+    "rate": 260,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/59.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2401,
+    "name": "Apple (Fuji) / फुजी स्याउ",
+    "category": "Fruits (Graded)",
+    "rate": 365,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/64.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2400,
+    "name": "Apple (Jholey) / झोले स्याउ",
+    "category": "Fruits (Graded)",
+    "rate": 320,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/Untitled-design-5.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2399,
+    "name": "Mushroom (Button) / बटन च्याउ",
+    "category": "Mushrooms (Graded)",
+    "rate": 560,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/09/Sajivan-7.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2398,
+    "name": "Mushroom (Kanya) / कन्य च्याउ",
+    "category": "Mushrooms (Graded)",
+    "rate": 335,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/62.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2397,
+    "name": "Coriander Green / हरियो धनिया",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 420,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/61.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2396,
+    "name": "Mint / पुदिना",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 800,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/87.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2395,
+    "name": "Fennel Leaf / सौंफ (Saunf)",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 220,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/47.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2394,
+    "name": "Brocauli / ब्रोकाउली",
+    "category": "Vegetables (Graded)",
+    "rate": 110,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/4-1.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2393,
+    "name": "Neuro / न्यूरो",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 110,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/49.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2392,
+    "name": "Onion Green/ Spring Onion / हरियो प्याज",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 200,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/50.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2391,
+    "name": "Mustard Leaf / रायो साग",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 90,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/51.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2390,
+    "name": "Spinach Leaf / पालुंगो",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 215,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/52.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2389,
+    "name": "Broad Leaf Mustard / ठुलो रायोको साग",
+    "category": "Leafies & Herbs (Graded)",
+    "rate": 90,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/44.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2388,
+    "name": "Christophine / Chayote / चायोटे",
+    "category": "Vegetables (Graded)",
+    "rate": 65,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/43.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2387,
+    "name": "Arum / कर्कलो",
+    "category": "Vegetables (Graded)",
+    "rate": 105,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/45.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2386,
+    "name": "Sweet Potato / सकरखन्द",
+    "category": "Vegetables (Graded)",
+    "rate": 112,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/42.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2385,
+    "name": "Okra (Lady Finger) / भिण्डी",
+    "category": "Vegetables (Graded)",
+    "rate": 135,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/41.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2384,
+    "name": "Squash / Zucchini (Round)/  गोलो स्क्वाश/जुकिनी",
+    "category": "Vegetables (Graded)",
+    "rate": 55,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/39.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2383,
+    "name": "Squash / Zucchini (Long) / लामो स्क्वाश/जुकिनी",
+    "category": "Vegetables (Graded)",
+    "rate": 65,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/40.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2382,
+    "name": "Pumpkin Green / हरियो फर्सी",
+    "category": "Vegetables (Graded)",
+    "rate": 80,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/37.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2381,
+    "name": "Sponge Gourd/ Luffa Gourd / Ghiraula / घिरौला",
+    "category": "Vegetables (Graded)",
+    "rate": 75,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/33.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2380,
+    "name": "Smooth Gourd / Kuvindo / कुभिन्डो",
+    "category": "Vegetables (Graded)",
+    "rate": 130,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/30.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2319,
+    "name": "Snake Gourd / Chichindo / चिचिन्डो",
+    "category": "Vegetables (Graded)",
+    "rate": 55,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/32.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2317,
+    "name": "Pointed Gourd / Parwal / परवल",
+    "category": "Vegetables (Graded)",
+    "rate": 150,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/35.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2316,
+    "name": "Bottle Gourd / Calabash / Lauka / लौका",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/38.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2315,
+    "name": "Bitter Gourd / Karela / तीते करेला",
+    "category": "Vegetables (Graded)",
+    "rate": 110,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/36.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2314,
+    "name": "Soyabean Green / हरियो भटमास",
+    "category": "Vegetables (Graded)",
+    "rate": 105,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/22.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2313,
+    "name": "Sword Bean / Tatey Simi / टाटे सिमी",
+    "category": "Vegetables (Graded)",
+    "rate": 165,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/23.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2312,
+    "name": "French Bean (Rajma) / घ्यू सिमी राज्मा",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/24.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2311,
+    "name": "French Bean / घिउ सिमी (हाइब्रिड )",
+    "category": "Vegetables (Graded)",
+    "rate": 125,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/28.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2310,
+    "name": "French Bean / घिउ सिमी (स्थानीय)",
+    "category": "Vegetables (Graded)",
+    "rate": 110,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/27.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2309,
+    "name": "Green Peas / मटरकोसा",
+    "category": "Vegetables (Graded)",
+    "rate": 110,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/08/Sajivan-5.jpg",
+    "inStock": false
+  },
+  {
+    "id": 2308,
+    "name": "Cowpea / Bodi (Short) / छोटो बोडी",
+    "category": "Vegetables (Graded)",
+    "rate": 95,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/25.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2307,
+    "name": "Cow Pea / Bodi (Long) / मकैबोडी",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/26.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2306,
+    "name": "Eggplant / Brinjal Round / गोल भान्टा",
+    "category": "Vegetables (Graded)",
+    "rate": 70,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/10.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2305,
+    "name": "Brinjal Long/ Egg Plant / लामो भेन्टा",
+    "category": "Vegetables (Graded)",
+    "rate": 65,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/11.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2304,
+    "name": "Raddish White / सेतो मुला",
+    "category": "Vegetables (Graded)",
+    "rate": 45,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/15.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2303,
+    "name": "Raddish Red / मूला रातो",
+    "category": "Vegetables (Graded)",
+    "rate": 45,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/14.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2302,
+    "name": "Cauli Local / काउली",
+    "category": "Vegetables (Graded)",
+    "rate": 65,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/12.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2301,
+    "name": "Cabbage (Local) / बन्दा",
+    "category": "Vegetables (Graded)",
+    "rate": 45,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/13.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2299,
+    "name": "Carrot / गाजर",
+    "category": "Vegetables (Graded)",
+    "rate": 115,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/29.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2298,
+    "name": "Onion Dry (Indian) / सुकेको प्याज (भारतीय)",
+    "category": "Vegetables (Graded)",
+    "rate": 70,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/21.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2297,
+    "name": "Potato White / आलु सेतो",
+    "category": "Vegetables (Graded)",
+    "rate": 46,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/20.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2296,
+    "name": "Potato Red (Chips) / रातो आलु चिप्स",
+    "category": "Vegetables (Graded)",
+    "rate": 75,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/19.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2295,
+    "name": "Potato Red (Indian)",
+    "category": "Vegetables (Graded)",
+    "rate": 55,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/18.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2294,
+    "name": "Potato Red Mude / रातो मुडे आलु",
+    "category": "Vegetables (Graded)",
+    "rate": 65,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/16.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2293,
+    "name": "Tomato Small (Tunnel) / साना टमाटर टनेल",
+    "category": "Vegetables (Graded)",
+    "rate": 62,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/9.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2290,
+    "name": "Tomato Big / Salad Tomato / ठुलो टमाटर",
+    "category": "Vegetables (Graded)",
+    "rate": 85,
+    "image": "https://agrounicorn.com/wp-content/uploads/2025/07/6.jpg",
+    "inStock": true
+  }
+]

@@ -52,6 +52,7 @@ export const navigationLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/#about" },
   { label: "Products", href: "/products" },
+  { label: "Veggies", href: "/veggies" },
   { label: "Industries We Serve", href: "/#industries" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
   { label: "Contact", href: "/#contact" },

@@ -7,6 +7,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { ProductCategoriesSection } from "@/components/ProductCategoriesSection";
 import { ProductDirectorySection } from "@/components/ProductDirectorySection";
+import { VeggiesSection } from "@/components/VeggiesSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
 import { WhyChooseSection } from "@/components/WhyChooseSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
@@ -69,6 +70,7 @@ export function HomePageClient() {
           onAddProductToQuote={handleAddProductToQuote}
           selectedQuoteProducts={productsRequired}
         />
+        <VeggiesSection />
         <IndustriesSection
           onSelectIndustry={handleSelectIndustryForQuote}
         />
