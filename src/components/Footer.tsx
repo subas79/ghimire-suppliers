@@ -58,6 +58,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/fruits"
+                  className="text-slate-300 transition-colors hover:text-white"
+                >
+                  Fruits &amp; Mandi Rates
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#product-list"
                   className="text-slate-300 transition-colors hover:text-white"
                 >

@@ -29,6 +29,12 @@ export interface VeggieItem {
 interface VeggiesSectionProps {
   showAllByDefault?: boolean;
   isStandalonePage?: boolean;
+  filterCategory?: string;
+  sectionId?: string;
+  kicker?: string;
+  heading?: string;
+  standaloneHref?: string;
+  standaloneLabel?: string;
 }
 
 interface StoreApiProduct {
@@ -56,6 +62,12 @@ function decodeHtml(input: string): string {
 export function VeggiesSection({
   showAllByDefault = false,
   isStandalonePage = false,
+  filterCategory,
+  sectionId = "veggies",
+  kicker = "Daily Mandi Rates",
+  heading = "Fresh Veggies, Fruits & Mandi Rates",
+  standaloneHref = "/veggies",
+  standaloneLabel = "Open Veggies Page",
 }: VeggiesSectionProps) {
   const [items, setItems] = useState<VeggieItem[]>(
     initialVeggiesData as VeggieItem[]
@@ -117,20 +129,25 @@ export function VeggiesSection({
     };
   }, []);
 
+  const scopedItems = useMemo(() => {
+    if (!filterCategory) return items;
+    return items.filter((item) => item.category === filterCategory);
+  }, [items, filterCategory]);
+
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const item of items) {
+    for (const item of scopedItems) {
       counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
     }
     return Array.from(counts.entries()).map(([name, count]) => ({
       name,
       count,
     }));
-  }, [items]);
+  }, [scopedItems]);
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return items.filter((item) => {
+    return scopedItems.filter((item) => {
       const matchesCat =
         selectedCategory === "all" || item.category === selectedCategory;
       if (!matchesCat) return false;
@@ -140,7 +157,7 @@ export function VeggiesSection({
         item.category.toLowerCase().includes(q)
       );
     });
-  }, [items, selectedCategory, searchQuery]);
+  }, [scopedItems, selectedCategory, searchQuery]);
 
   const isUnfilteredAll =
     selectedCategory === "all" && searchQuery.trim() === "";
@@ -151,7 +168,7 @@ export function VeggiesSection({
 
   return (
     <section
-      id="veggies"
+      id={sectionId}
       className="bg-white py-16 sm:py-20 border-b border-[#E1E8EF]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -159,15 +176,14 @@ export function VeggiesSection({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#21865B]/25 bg-[#21865B]/8 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#21865B]">
               <Sprout className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Daily Mandi Rates</span>
+              <span>{kicker}</span>
             </div>
             <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#142B45] sm:text-3xl lg:text-4xl">
-              Fresh Veggies, Fruits &amp; Mandi Rates
+              {heading}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#52606D] sm:text-base">
-              Browse {items.length} fresh vegetables, fruits, leafy herbs,
-              mushrooms, and specialty items with wholesale mandi rates. Order
-              directly via WhatsApp or phone.
+              Browse {scopedItems.length} fresh items with wholesale mandi
+              rates. Order directly via WhatsApp or phone.
             </p>
           </div>
 
@@ -204,58 +220,60 @@ export function VeggiesSection({
 
             {!isStandalonePage && (
               <Link
-                href="/veggies"
+                href={standaloneHref}
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#142B45] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0E1F33]"
               >
-                <span>Open Veggies Page</span>
+                <span>{standaloneLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}
           </div>
         </div>
 
-        <div
-          className="mt-7 flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Filter veggies by category"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedCategory === "all"}
-            onClick={() => {
-              setSelectedCategory("all");
-              if (!showAllByDefault) setShowAll(false);
-            }}
-            className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-              selectedCategory === "all"
-                ? "border-[#142B45] bg-[#142B45] text-white"
-                : "border-[#E1E8EF] bg-[#F7F9FA] text-[#202B36] hover:border-[#142B45]/35"
-            }`}
+        {!filterCategory && (
+          <div
+            className="mt-7 flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Filter veggies by category"
           >
-            All Items ({items.length})
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === "all"}
+              onClick={() => {
+                setSelectedCategory("all");
+                if (!showAllByDefault) setShowAll(false);
+              }}
+              className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                selectedCategory === "all"
+                  ? "border-[#142B45] bg-[#142B45] text-white"
+                  : "border-[#E1E8EF] bg-[#F7F9FA] text-[#202B36] hover:border-[#142B45]/35"
+              }`}
+            >
+              All Items ({scopedItems.length})
+            </button>
 
-          {categories.map((cat) => {
-            const active = selectedCategory === cat.name;
-            return (
-              <button
-                key={cat.name}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedCategory(cat.name)}
-                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? "border-[#21865B] bg-[#21865B] text-white"
-                    : "border-[#E1E8EF] bg-[#F7F9FA] text-[#202B36] hover:border-[#21865B]/45 hover:text-[#142B45]"
-                }`}
-              >
-                {cat.name} ({cat.count})
-              </button>
-            );
-          })}
-        </div>
+            {categories.map((cat) => {
+              const active = selectedCategory === cat.name;
+              return (
+                <button
+                  key={cat.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(cat.name)}
+                  className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "border-[#21865B] bg-[#21865B] text-white"
+                      : "border-[#E1E8EF] bg-[#F7F9FA] text-[#202B36] hover:border-[#21865B]/45 hover:text-[#142B45]"
+                  }`}
+                >
+                  {cat.name} ({cat.count})
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {visibleItems.length === 0 ? (
           <div className="mt-10 rounded-xl border border-[#E1E8EF] bg-[#F7F9FA] p-8 text-center">
@@ -367,10 +385,10 @@ export function VeggiesSection({
 
                 {!isStandalonePage && (
                   <Link
-                    href="/veggies"
+                    href={standaloneHref}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#21865B] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#196B48]"
                   >
-                    <span>View Dedicated Veggies Page</span>
+                    <span>{standaloneLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}

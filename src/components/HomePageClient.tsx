@@ -71,6 +71,14 @@ export function HomePageClient() {
           selectedQuoteProducts={productsRequired}
         />
         <VeggiesSection />
+        <VeggiesSection
+          filterCategory="Fruits (Graded)"
+          sectionId="fruits"
+          kicker="Fresh Fruits • Mandi Rates"
+          heading="Fresh Fruits & Wholesale Rates"
+          standaloneHref="/fruits"
+          standaloneLabel="Open Fruits Page"
+        />
         <IndustriesSection
           onSelectIndustry={handleSelectIndustryForQuote}
         />

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   ChevronRight,
@@ -31,6 +31,7 @@ import {
 } from "@/components/PriceInquiryModal";
 
 export function ProductsPageClient() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get("category") ?? "all";
   const isValidInitialCategory =
@@ -216,11 +217,10 @@ export function ProductsPageClient() {
                 role="tab"
                 aria-selected={selectedCategory === "all"}
                 onClick={() => setSelectedCategory("all")}
-                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  selectedCategory === "all"
+                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${selectedCategory === "all"
                     ? "border-[#142B45] bg-[#142B45] text-white"
                     : "border-[#E1E8EF] bg-[#F7F9FA] text-[#202B36] hover:border-[#142B45]/35"
-                }`}
+                  }`}
               >
                 All Categories ({productDirectory.length})
               </button>
@@ -235,11 +235,10 @@ export function ProductsPageClient() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                      active
+                    className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${active
                         ? "border-[#21865B] bg-[#21865B] text-white"
                         : "border-[#E1E8EF] bg-[#F7F9FA] text-[#202B36] hover:border-[#21865B]/45 hover:text-[#142B45]"
-                    }`}
+                      }`}
                   >
                     {cat.shortLabel} ({count})
                   </button>
@@ -396,9 +395,7 @@ export function ProductsPageClient() {
         target={inquiryTarget}
         onClose={() => setInquiryTarget(null)}
         onAddToQuoteForm={(productName) => {
-          window.location.href = `/?product=${encodeURIComponent(
-            productName
-          )}#contact`;
+          router.push(`/?product=${encodeURIComponent(productName)}#contact`);
         }}
       />
     </>

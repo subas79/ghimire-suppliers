@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -36,6 +37,7 @@ export function ProductDetailClient({
   category,
   relatedProducts,
 }: ProductDetailClientProps) {
+  const router = useRouter();
   const [inquiryTarget, setInquiryTarget] = useState<InquiryTarget | null>(
     null
   );
@@ -262,9 +264,7 @@ export function ProductDetailClient({
         target={inquiryTarget}
         onClose={() => setInquiryTarget(null)}
         onAddToQuoteForm={(productName) => {
-          window.location.href = `/?product=${encodeURIComponent(
-            productName
-          )}#contact`;
+          router.push(`/?product=${encodeURIComponent(productName)}#contact`);
         }}
       />
     </>
