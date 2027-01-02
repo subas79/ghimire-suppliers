@@ -111,6 +111,12 @@ export function ProductDetailClient({
                 {product.name}
               </h1>
 
+              {product.price && (
+                <span className="mt-3 inline-flex w-fit rounded-lg border border-yellow-400 bg-yellow-300 px-3 py-1.5 font-display text-lg font-extrabold text-[#142B45] shadow-xs">
+                  {product.price}
+                </span>
+              )}
+
               <p className="mt-3 text-base leading-relaxed text-[#52606D]">
                 {product.note
                   ? `${product.note}. Supplied in wholesale business quantities for hospitality operations across Nepal.`
@@ -125,12 +131,14 @@ export function ProductDetailClient({
                   />
                   <div>
                     <p className="text-sm font-bold text-[#142B45]">
-                      Wholesale Price on Direct Inquiry
+                      {product.price
+                        ? "Wholesale Rate & Direct Inquiry"
+                        : "Wholesale Price on Direct Inquiry"}
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[#52606D]">
-                      We do not list public online prices. Reach us on WhatsApp
-                      or direct call to receive current wholesale pricing based
-                      on your required quantity and delivery schedule.
+                      {product.price
+                        ? "Prices may vary depending on market rates, season, quality and availability; please contact Ghimire Suppliers for the latest updated prices before ordering."
+                        : "We do not list public online prices. Reach us on WhatsApp or direct call to receive current wholesale pricing based on your required quantity and delivery schedule."}
                     </p>
                   </div>
                 </div>

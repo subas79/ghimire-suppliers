@@ -4,12 +4,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  FileSpreadsheet,
   MessageCircle,
   Phone,
   Search,
   Sprout,
   X,
 } from "lucide-react";
+import { downloadAllProductsExcel } from "@/utils/exportExcel";
 import initialVeggiesData from "@/data/veggies-rates.json";
 import {
   buildPhoneUrl,
@@ -218,6 +220,15 @@ export function VeggiesSection({
               </div>
             </div>
 
+            <button
+              type="button"
+              onClick={downloadAllProductsExcel}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#142B45]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#142B45] transition-colors hover:border-[#142B45] hover:bg-[#142B45] hover:text-white cursor-pointer"
+            >
+              <FileSpreadsheet className="h-4 w-4 text-[#21865B]" aria-hidden="true" />
+              <span>Export Excel</span>
+            </button>
+
             {!isStandalonePage && (
               <Link
                 href={standaloneHref}
@@ -321,7 +332,7 @@ export function VeggiesSection({
                           Fresh Produce
                         </div>
                       )}
-                      <span className="absolute right-3 top-3 rounded-lg bg-[#142B45]/90 px-2.5 py-1 font-display text-xs font-bold text-white shadow-xs backdrop-blur-xs">
+                      <span className="absolute right-3 top-3 rounded-lg border border-yellow-400 bg-yellow-300 px-2.5 py-1 font-display text-xs font-extrabold text-[#142B45] shadow-sm">
                         Rs. {item.rate}
                       </span>
                     </div>
@@ -383,7 +394,16 @@ export function VeggiesSection({
                     : `Show All ${filteredItems.length} Veggies & Rates`}
                 </button>
 
-                {!isStandalonePage && (
+                <button
+              type="button"
+              onClick={downloadAllProductsExcel}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#142B45]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#142B45] transition-colors hover:border-[#142B45] hover:bg-[#142B45] hover:text-white cursor-pointer"
+            >
+              <FileSpreadsheet className="h-4 w-4 text-[#21865B]" aria-hidden="true" />
+              <span>Export Excel</span>
+            </button>
+
+            {!isStandalonePage && (
                   <Link
                     href={standaloneHref}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#21865B] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#196B48]"

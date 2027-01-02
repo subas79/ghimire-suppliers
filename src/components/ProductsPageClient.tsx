@@ -7,16 +7,23 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   ChevronRight,
+  FileSpreadsheet,
   MessageCircle,
   Phone,
   Search,
   X,
 } from "lucide-react";
+import { downloadAllProductsExcel } from "@/utils/exportExcel";
 import {
   productCategories,
   productDirectory,
   type ProductItem,
 } from "@/data/catalog";
+import {
+  getMergedCategories,
+  getMergedProducts,
+  loadCatalogOverrides,
+} from "@/utils/catalogStore";
 import {
   buildPhoneUrl,
   buildProductInquiryMessage,
@@ -48,39 +55,51 @@ export function ProductsPageClient() {
 
   const phoneHref = buildPhoneUrl();
 
+  const overrides = useMemo(() => loadCatalogOverrides(), []);
+  const allCategories = useMemo(
+    () => getMergedCategories(overrides),
+    [overrides]
+  );
+  const allProducts = useMemo(
+    () => getMergedProducts(overrides),
+    [overrides]
+  );
+
   const categoryMap = useMemo(() => {
     const map = new Map<string, { title: string; shortLabel: string }>();
-    for (const cat of productCategories) {
+    for (const cat of allCategories) {
       map.set(cat.id, { title: cat.title, shortLabel: cat.shortLabel });
     }
     return map;
-  }, []);
+  }, [allCategories]);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const item of productDirectory) {
+    for (const item of allProducts) {
       counts.set(item.categoryId, (counts.get(item.categoryId) ?? 0) + 1);
     }
     return counts;
-  }, []);
+  }, [allProducts]);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return productDirectory.filter((item) => {
-      const matchesCat =
-        selectedCategory === "all" || item.categoryId === selectedCategory;
-      if (!matchesCat) return false;
-      if (!query) return true;
+    return allProducts
+      .filter((item) => {
+        const matchesCat =
+          selectedCategory === "all" || item.categoryId === selectedCategory;
+        if (!matchesCat) return false;
+        if (!query) return true;
 
-      const catTitle = categoryMap.get(item.categoryId)?.title ?? "";
-      return (
-        item.name.toLowerCase().includes(query) ||
-        item.subgroup.toLowerCase().includes(query) ||
-        (item.note?.toLowerCase().includes(query) ?? false) ||
-        catTitle.toLowerCase().includes(query)
-      );
-    });
-  }, [selectedCategory, searchQuery, categoryMap]);
+        const catTitle = categoryMap.get(item.categoryId)?.title ?? "";
+        return (
+          item.name.toLowerCase().includes(query) ||
+          item.subgroup.toLowerCase().includes(query) ||
+          (item.note?.toLowerCase().includes(query) ?? false) ||
+          catTitle.toLowerCase().includes(query)
+        );
+      })
+      .sort((a, b) => (a.price ? 0 : 1) - (b.price ? 0 : 1));
+  }, [allProducts, selectedCategory, searchQuery, categoryMap]);
 
   const activeCategoryObj =
     selectedCategory === "all"
@@ -129,6 +148,14 @@ export function ProductsPageClient() {
               </div>
 
               <div className="flex flex-wrap gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={downloadAllProductsExcel}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15 cursor-pointer"
+                >
+                  <FileSpreadsheet className="h-4 w-4 text-[#F29A38]" aria-hidden="true" />
+                  <span>Export Excel</span>
+                </button>
                 <a
                   href={buildWhatsAppUrl(
                     siteConfig.contact.defaultWhatsappMessage
@@ -287,7 +314,10 @@ export function ProductsPageClient() {
               {filteredProducts.map((item) => {
                 const catInfo = categoryMap.get(item.categoryId);
                 const whatsappHref = buildWhatsAppUrl(
-                  buildProductInquiryMessage(item.name, catInfo?.title)
+                  buildProductInquiryMessage(
+                    item.price ? `${item.name} (${item.price})` : item.name,
+                    catInfo?.title
+                  )
                 );
 
                 return (
@@ -306,6 +336,11 @@ export function ProductsPageClient() {
                         sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
+                      {item.price && (
+                        <span className="absolute right-3 top-3 rounded-lg border border-yellow-400 bg-yellow-300 px-2.5 py-1 font-display text-xs font-extrabold text-[#142B45] shadow-sm">
+                          {item.price}
+                        </span>
+                      )}
                     </Link>
 
                     <div className="flex flex-1 flex-col p-5">
@@ -342,7 +377,9 @@ export function ProductsPageClient() {
                             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#21865B] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#196B48]"
                           >
                             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Inquire Price</span>
+                            <span>
+                              {item.price ? "Order on WhatsApp" : "Inquire Price"}
+                            </span>
                           </a>
 
                           {phoneHref ? (
