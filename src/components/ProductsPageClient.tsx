@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -20,9 +20,11 @@ import {
   type ProductItem,
 } from "@/data/catalog";
 import {
+  fetchRemoteCatalogOverrides,
   getMergedCategories,
   getMergedProducts,
   loadCatalogOverrides,
+  type CatalogOverrides,
 } from "@/utils/catalogStore";
 import {
   buildPhoneUrl,
@@ -55,7 +57,21 @@ export function ProductsPageClient() {
 
   const phoneHref = buildPhoneUrl();
 
-  const overrides = useMemo(() => loadCatalogOverrides(), []);
+  const [overrides, setOverrides] = useState<CatalogOverrides>(() =>
+    loadCatalogOverrides()
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchRemoteCatalogOverrides().then((remote) => {
+      if (!cancelled && remote) {
+        setOverrides(remote);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const allCategories = useMemo(
     () => getMergedCategories(overrides),
     [overrides]

@@ -4,6 +4,7 @@ import {
   type ProductCategory,
   type ProductItem,
 } from "@/data/catalog";
+import { getSupabaseClient } from "@/lib/supabase";
 
 const STORAGE_KEY = "ghimire_catalog_overrides_v1";
 
@@ -47,6 +48,55 @@ export function saveCatalogOverrides(overrides: CatalogOverrides): void {
 export function clearCatalogOverrides(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEY);
+}
+
+export async function fetchRemoteCatalogOverrides(): Promise<CatalogOverrides | null> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return null;
+
+  try {
+    const { data, error } = await supabase
+      .from("catalog_state")
+      .select("data")
+      .eq("id", "main")
+      .maybeSingle();
+
+    if (error || !data?.data) return null;
+
+    const parsed = data.data as Partial<CatalogOverrides>;
+    const normalized: CatalogOverrides = {
+      priceOverrides: parsed.priceOverrides ?? {},
+      addedProducts: Array.isArray(parsed.addedProducts)
+        ? parsed.addedProducts
+        : [],
+      addedCategories: Array.isArray(parsed.addedCategories)
+        ? parsed.addedCategories
+        : [],
+    };
+    saveCatalogOverrides(normalized);
+    return normalized;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveRemoteCatalogOverrides(
+  overrides: CatalogOverrides
+): Promise<boolean> {
+  saveCatalogOverrides(overrides);
+  const supabase = getSupabaseClient();
+  if (!supabase) return false;
+
+  try {
+    const { error } = await supabase.from("catalog_state").upsert({
+      id: "main",
+      data: overrides,
+      updated_at: new Date().toISOString(),
+    });
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 export function getMergedCategories(
